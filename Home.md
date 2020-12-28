@@ -84,12 +84,27 @@ We will learn about `baseService` in the next part.
 
 ***
 
-3. Service
+## 3. Services ⚙
 
 This is the where we define the functions to communicate with the database. We use **Knex.js** query builder in order to connect to the database and write our queries. After we wrote our service functions such as find, update, delete and etc., we use them in our controllers to make our code more cleaner and readable.  
   
 
-`baseService.js`: In this file, I wrote the regular functions that you can use them in the entire project files, such as `first`, `find`, `update`, `delete `and `findWithJoin`.  
+**`baseService.js`**: In this file, I wrote the regular functions that you can use them in the entire project files, such as `first`, `find`, `findWithJoin`, `insert`, `update` and `delete `.
   
-* `first`: This function could be use for getting a record by the ID (e.g. in `GET /entity/:id` is useful). It takes an object which includes two property (`tableName`: name of the table, and `fields`: conditions) and returns a result object.
-* `find`: This function is useful for getting a list of the records with some conditions or filtering properties. Like the `first` function, It takes an object which includes two property (`tableName`: name of the table, and `fields`: conditions) and returns a result object. The result object of this function contains two property (`data`: Founded records and `results`: The count of them).
+* **`first`**: This function could be use for getting **a** record by the conditions like ID (e.g. in `GET /entity/:id` is useful). It takes an object as the argument which includes two properties (`tableName`: name of the table, and `fields`: conditions) and returns a result object. If the record doesn't found, a 404 not found error will send to the client.  
+  
+
+* **`find`**: This function is useful for getting a list of the records with some conditions or filtering properties. Like the `first` function, It takes an object as the argument which includes four properties (`tableName`: `is required` and name of the table, `fields`: conditions, `filter`: an object with a property called `items` which is an array of filtering properties, `filterByDate`: the column name that you want to do a filter by date time on it) and returns a result object. The result object of this function contains two property (`data`: Founded records and `results`: The count of them).  
+  
+
+* **`findWithJoin`**: Does the same as the `find` function does, except it's for joining two tables and then get the results. It takes the object argument like `find` function but with three more required properties in that object (`secTableName`: second table name, `firstProp`: property of the first table that will compare to another property of the second table which is `secProp`).
+  
+
+* **`update`**: As you might think, this function is used to update a record. It takes an object as the argument with three properties (`tableName`: name of the table, `fields`: fields that you want to update, `id`: the ID of the record you want to update). First it checks if the record is exists, If not, an error will send to the client.  
+  
+
+* **`insert`**: You can use this function to insert the data in a certain table. It takes an object as the argument which includes two properties (`tableName`: name of the table, and `fields`: the properties with values e.g. `req.body`).  
+  
+
+* **`delete`**: This is like the `first` function but it deletes the record which has the conditions that we gave it to it. It takes an object as the argument which includes two properties (`tableName`: name of the table, and `fields`: conditions).
+
