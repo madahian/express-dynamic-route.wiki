@@ -75,5 +75,21 @@ module.exports = {
 ```
 * `loginPOST` (in this case): Determines that this function is for handling the `POST /users/login` route.  
   
+This name came from `callHelperIfExist` function in `baseController.js`.
+For example if you have a `GET /users/:id` route, then you must name your custom function to `_idGET`, Or in another example if you have a `GET /users/admins` route, you must name the custom function to `adminsGET` in order to handle your route with a customized function.
+For practicing to how you must name your function in the entity's controller, you can write a `console.log(fncName)` in `callHelperIfExist` function located in baseController.js before the `if` statement. The `fncName` reveals the exact name of the custom function for a certain route.(**_Try it!_**)
+  
 
-We will learn about `baseService` and `error` after a bit.
+We will learn about `baseService` in the next part.
+
+***
+
+3. Service
+
+This is the where we define the functions to communicate with the database. We use **Knex.js** query builder in order to connect to the database and write our queries. After we wrote our service functions such as find, update, delete and etc., we use them in our controllers to make our code more cleaner and readable.  
+  
+
+`baseService.js`: In this file, I wrote the regular functions that you can use them in the entire project files, such as `first`, `find`, `update`, `delete `and `findWithJoin`.  
+  
+* `first`: This function could be use for getting a record by the ID (e.g. in `GET /entity/:id` is useful). It takes an object which includes two property (`tableName`: name of the table, and `fields`: conditions) and returns a result object.
+* `find`: This function is useful for getting a list of the records with some conditions or filtering properties. Like the `first` function, It takes an object which includes two property (`tableName`: name of the table, and `fields`: conditions) and returns a result object. The result object of this function contains two property (`data`: Founded records and `results`: The count of them).
