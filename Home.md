@@ -89,7 +89,7 @@ We will learn about `baseService` in the next part.
 This is the where we define the functions to communicate with the database. We use **Knex.js** query builder in order to connect to the database and write our queries. After we wrote our service functions such as find, update, delete and etc., we use them in our controllers to make our code more cleaner and readable.  
   
 
-**`baseService.js`**: In this file, I wrote the regular functions that you can use them in the entire project files, such as `first`, `find`, `findWithJoin`, `insert`, `update` and `delete `.
+**`baseService.js`**: In this file, I wrote the regular functions that you can use them in the entire project files, such as `first`, `find`, `findWithJoin`, `insert`, `update` and `delete`.
   
 * **`first`**: This function could be use for getting **a** record by the conditions like ID (e.g. in `GET /entity/:id` is useful). It takes an object as the argument which includes two properties (`tableName`: name of the table, and `fields`: conditions) and returns a result object. If the record doesn't found, a 404 not found error will send to the client.  
   
@@ -106,5 +106,10 @@ This is the where we define the functions to communicate with the database. We u
 * **`insert`**: You can use this function to insert the data in a certain table. It takes an object as the argument which includes two properties (`tableName`: name of the table, and `fields`: the properties with values e.g. `req.body`).  
   
 
-* **`delete`**: This is like the `first` function but it deletes the record which has the conditions that we gave it to it. It takes an object as the argument which includes two properties (`tableName`: name of the table, and `fields`: conditions).
-
+* **`delete`**: This is like the `first` function but it deletes the record which has the conditions that we gave it to it. It takes an object as the argument which includes two properties (`tableName`: name of the table, and `fields`: conditions).  
+  
+These are the functions that we can use them all over the project structure. But if you feel that you want your own customized functions (`first`, `find`, `findWithJoin`, `insert`, `update` and `delete`) you can modify them in `baseService.js`.  
+  
+To implement custom services for just a particular entity, create a .js file with the name of the entity (the table name) in `./service/helpers` directory, then write and export your own `first`, `find`, `findWithJoin`, `insert`, `update` and `delete` functions.  
+  
+(...)
